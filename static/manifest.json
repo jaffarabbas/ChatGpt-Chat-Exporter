@@ -1,0 +1,93 @@
+{
+  "manifest_version": 3,
+  "name": "ChatGPT Exporter (Markdown, PDF, Word, HTML, JSON)",
+  "version": "3.0.0",
+  "description": "Export ChatGPT chats, even very long ones: Markdown, PDF, Word, HTML, JSON. Bulk export, sidebar buttons, shortcuts, auto-backup.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Show / hide the export panel",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
+    "https://*.oaiusercontent.com/*",
+    "https://*.oaistatic.com/*",
+    "https://*.blob.core.windows.net/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "docx-builder.js",
+        "html-export.js",
+        "zip.js"
+      ],
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ]
+    }
+  ],
+  "commands": {
+    "export-md": {
+      "suggested_key": {
+        "default": "Alt+Shift+M"
+      },
+      "description": "Export chat as Markdown"
+    },
+    "export-pdf": {
+      "suggested_key": {
+        "default": "Alt+Shift+P"
+      },
+      "description": "Export chat as PDF"
+    },
+    "export-docx": {
+      "suggested_key": {
+        "default": "Alt+Shift+W"
+      },
+      "description": "Export chat as Word"
+    },
+    "copy-md": {
+      "suggested_key": {
+        "default": "Alt+Shift+C"
+      },
+      "description": "Copy chat as Markdown"
+    },
+    "export-html": {
+      "description": "Export chat as HTML"
+    },
+    "export-json": {
+      "description": "Export chat as JSON"
+    },
+    "toggle-panel": {
+      "description": "Show / hide the export panel"
+    }
+  }
+}

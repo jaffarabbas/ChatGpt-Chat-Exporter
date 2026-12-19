@@ -1,0 +1,27 @@
+# When you publish a GitHub Release, this zips the ready-to-load extension
+# (manifest.json at the top of the zip, so it also works for the Chrome Web Store)
+# and attaches it to the release.
+name: Attach extension zip to release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  attach-zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Zip the extension folder
+        run: |
+          cd extension
+          zip -r "../ChatGPT-Chat-Exporter-${{ github.event.release.tag_name }}.zip" .
+
+      - name: Upload the zip to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" ChatGPT-Chat-Exporter-*.zip --clobber
